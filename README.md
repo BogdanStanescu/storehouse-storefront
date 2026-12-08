@@ -2,6 +2,16 @@
 
 The customer-facing store of Storehouse, built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [Storehouse Admin](https://github.com/BogdanStanescu/storehouse-admin), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
 
+![The storefront home page for a demo store called Jelly & Beans: a billboard and a grid of featured products](docs/home.png)
+
+<details>
+<summary>A category page with filters</summary>
+
+![The Dresses category page with size and colour filters](docs/dresses.png)
+
+</details>
+
+
 ## Features
 
 - **Home page** with a billboard (image and label) and a grid of featured products.
