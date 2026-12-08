@@ -9,7 +9,7 @@ const Home = async () => {
   const products = await getProducts({ isFeatured: true });
 
   const billboards = await getBillboards({
-    id: "c116c37a-3727-462a-952b-1e7bfa6331b5",
+    id: process.env.NEXT_PUBLIC_BILLBOARD_ID ?? "",
   });
 
   return (

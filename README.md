@@ -84,20 +84,15 @@ Create a `.env` file in the project root (it is git-ignored):
 | Variable | Required | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_URL` | Yes | Base URL of the store's API in the dashboard, without a trailing slash. Format: `http://localhost:3000/api/<storeId>`. The dashboard shows this URL on the store's Settings page. |
+| `NEXT_PUBLIC_BILLBOARD_ID` | Yes | ID of the billboard shown on the home page. Copy it from the dashboard's Billboards page. |
+| `NEXT_PUBLIC_STORE_NAME` | No | Name shown in the navbar. Defaults to `Storehouse`. |
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3000/api/<storeId>
+NEXT_PUBLIC_BILLBOARD_ID=<billboardId>
+NEXT_PUBLIC_STORE_NAME=Your store
 ```
 
-### Set the home page billboard
-
-The home page loads one billboard by a hard-coded ID in `app/(routes)/page.tsx`. Replace it with the ID of a billboard from your own store:
-
-```ts
-const billboards = await getBillboards({
-  id: "<your-billboard-id>",
-});
-```
 
 ### Install and run
 
@@ -113,7 +108,6 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 ## Notes and limitations
 
 - The storefront depends on the dashboard API being reachable. The fetchers do not check response status or handle errors, and there are no `loading` or `error` route files.
-- The home page billboard ID is hard-coded (see above).
 - The cart holds each product once, with no quantity field, and checkout sends a quantity of 1 per product. The Checkout button is not disabled when the cart is empty.
 - Products can only be added to the cart from a product card. The product page and the quick-view modal show details but have no add-to-cart button.
 - Prices are formatted as USD.

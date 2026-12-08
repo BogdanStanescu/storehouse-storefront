@@ -5,13 +5,14 @@ const Footer = () => {
     <footer className="bg-white border-t">
       <div className="mx-auto py-10">
         <p className="text-center text-xs text-black">
-          &copy; 2023 E-Commerce Store. All rights reserved. Powered by{" "}
+          Crafted with ❤️ by{" "}
           <a
             href="https://www.linkedin.com/in/bogdanstanescu/"
             target="_blank"
+            rel="noreferrer"
             className="underline font-bold text-blue-950"
           >
-            Stănecsu Bogdan 🚀
+            Bogdan Stanescu
           </a>
         </p>
       </div>

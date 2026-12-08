@@ -9,9 +9,9 @@ import "./globals.css";
 const font = Urbanist({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "E-Commerce Store",
+  title: "Storehouse Storefront",
   description:
-    "Discover a seamless online shopping experience at our platform! Shop effortlessly for your favorite items with just a few clicks. Enjoy a user-friendly interface, secure transactions, and a vast selection of products. Elevate your shopping journey – try us today!",
+    "Browse the catalogue, filter by size and colour, and check out with Stripe.",
 };
 
 export default function RootLayout({
