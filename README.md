@@ -1,6 +1,6 @@
-# E-commerce Storefront
+# Storehouse Storefront
 
-A customer-facing online store built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [ecommerce-dashboard](https://github.com/BogdanStanescu/ecommerce-dashboard), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
+The customer-facing store of Storehouse, built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [Storehouse Admin](https://github.com/BogdanStanescu/ecommerce-dashboard), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
 
 ## Features
 
