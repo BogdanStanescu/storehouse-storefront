@@ -15,8 +15,8 @@ const getProducts = async ({ ...query }: Query): Promise<IProduct[]> => {
     url: URL,
     query: {
       colorId: query.colorId,
-      size_id: query.sizeId,
-      category_id: query.categoryId,
+      sizeId: query.sizeId,
+      categoryId: query.categoryId,
       isFeatured: query.isFeatured,
     },
   });
