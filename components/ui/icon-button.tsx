@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import React, { MouseEventHandler } from "react";
 
 interface IIconButtonProps {
-  onClick?: () => void;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   icon: React.ReactElement;
   className?: string;
 }
