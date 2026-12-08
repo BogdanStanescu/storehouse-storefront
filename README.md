@@ -1,6 +1,6 @@
 # Storehouse Storefront
 
-The customer-facing store of Storehouse, built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [Storehouse Admin](https://github.com/BogdanStanescu/ecommerce-dashboard), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
+The customer-facing store of Storehouse, built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [Storehouse Admin](https://github.com/BogdanStanescu/storehouse-admin), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
 
 ## Features
 
@@ -19,7 +19,7 @@ The customer-facing store of Storehouse, built with Next.js 14 (App Router) and 
 flowchart LR
     Browser["Browser"] --> Store["Storefront<br/>(Next.js server components)"]
     Store -- "fetch: billboards, categories,<br/>products, sizes, colors" --> API["Dashboard API<br/>/api/:storeId"]
-    API --> DB[("MySQL")]
+    API --> DB[("PostgreSQL")]
     Browser --- State["Cart and modal state<br/>(Zustand, cart persisted to localStorage)"]
     Browser -- "POST /checkout { productIds }" --> API
     API -- "Checkout session URL" --> Browser
@@ -74,7 +74,7 @@ types.ts                        Billboard, category, product, image, size, color
 ### Prerequisites
 
 - Node.js 18.17 or later (required by Next.js 14).
-- A running instance of [ecommerce-dashboard](https://github.com/BogdanStanescu/ecommerce-dashboard) with a store created and populated with at least one billboard, categories, sizes, colors, and products. Product images must be hosted on Cloudinary, the only remote image host allowed in `next.config.js`.
+- A running instance of [storehouse-admin](https://github.com/BogdanStanescu/storehouse-admin) with a store created and populated with at least one billboard, categories, sizes, colors, and products. Product images must be hosted on Cloudinary, the only remote image host allowed in `next.config.js`.
 - For checkout, the dashboard needs its Stripe keys configured and its `FRONTEND_STORE_URL` set to this storefront's URL, since that is where Stripe redirects after payment.
 
 ### Environment variables
