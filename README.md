@@ -1,5 +1,7 @@
 # Storehouse Storefront
 
+[![CI](https://github.com/BogdanStanescu/storehouse-storefront/actions/workflows/ci.yml/badge.svg)](https://github.com/BogdanStanescu/storehouse-storefront/actions/workflows/ci.yml)
+
 The customer-facing store of Storehouse, built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [Storehouse Admin](https://github.com/BogdanStanescu/storehouse-admin), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
 
 **Live demo:** [storehouse-storefront.vercel.app](https://storehouse-storefront.vercel.app). Payments use Stripe test mode: check out with the card `4242 4242 4242 4242`, any future expiry date and any CVC.
@@ -115,7 +117,23 @@ npm run dev -- -p 3001
 
 Both this app and the dashboard start on port 3000 by default, so run the storefront on another port (3001 above) and open http://localhost:3001. Set the dashboard's `FRONTEND_STORE_URL` to `http://localhost:3001` to match.
 
-Other scripts: `npm run build`, `npm run start`, `npm run lint`.
+Other scripts: `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`, `npm test`.
+
+## Tests and CI
+
+```bash
+npm test
+```
+
+12 tests in 3 files, run by Vitest in jsdom with Testing Library. They live in [`tests/`](tests) and need no running admin: `fetch`, axios, `next/navigation` and the toasts are mocked, and [`vitest.config.mts`](vitest.config.mts) sets a placeholder `NEXT_PUBLIC_API_URL`.
+
+| Suite | What it checks |
+| --- | --- |
+| [`tests/use-cart.test.ts`](tests/use-cart.test.ts) | Adding a product, refusing the same product twice, removing one, emptying the cart, and keeping the cart in `localStorage` |
+| [`tests/summary.test.tsx`](tests/summary.test.tsx) | The order total; Checkout posts the product IDs to the admin and opens the Stripe Checkout URL; a successful payment empties the cart; a cancelled one keeps it and shows an error |
+| [`tests/actions.test.ts`](tests/actions.test.ts) | The admin API URLs for products, one product, billboards and categories, and the product filters sent in the query string |
+
+**CI.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and on pull requests: `npm ci`, `npm run lint`, `npm run typecheck` and `npm test` on Node 22. It uses no secrets.
 
 ## Notes and limitations
 
@@ -123,4 +141,4 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 - The cart holds each product once, with no quantity field, and checkout sends a quantity of 1 per product. The Checkout button is not disabled when the cart is empty.
 - Products can only be added to the cart from a product card. The product page and the quick-view modal show details but have no add-to-cart button.
 - Prices are formatted as USD.
-- There are no automated tests, no CI configuration, and no `.env.example` file.
+- There is no `.env.example` file; the variables are listed under [Environment variables](#environment-variables).
