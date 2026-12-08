@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import Container from "@/components/ui/container";
 import { useCart } from "@/hooks/use-cart";
 import CartItem from "./components/cart-item";
@@ -7,6 +9,17 @@ import Summary from "./components/summary";
 
 const CartPage = () => {
   const cart = useCart();
+  const [isMounted, setIsMounted] = useState(false);
+
+  // The cart lives in localStorage, which the server cannot read, so render it
+  // only in the browser to keep the server and client HTML identical.
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <div className="bg-white">
