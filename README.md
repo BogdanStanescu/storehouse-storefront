@@ -83,6 +83,13 @@ providers/                      Toast container and client-only modal mount
 types.ts                        Billboard, category, product, image, size, color types
 ```
 
+## Key decisions
+
+- **No database of its own.** Every page reads from the dashboard's public API through the fetchers in [`actions/`](actions), so the admin is the single source of truth for products, prices and stock. The tradeoff: the storefront is down whenever the dashboard is (see [Notes and limitations](#notes-and-limitations)).
+- **Always fresh pages.** The [home](app/%28routes%29/page.tsx) and category pages and the [layout](app/layout.tsx) set `revalidate = 0`, so a product archived after a sale disappears on the next visit. The cost: no static caching, and every visit calls the API.
+- **The cart lives in the browser.** [`hooks/use-cart.ts`](hooks/use-cart.ts) is a Zustand store persisted to `localStorage`. Shoppers need no account, and the cart survives a reload, but it isn't shared between devices.
+- **Checkout sends product IDs, never prices.** The [cart summary](app/%28routes%29/cart/components/summary.tsx) posts only `productIds`. The dashboard looks the products up and prices the Stripe session itself, so a changed price in the browser can't reach the payment.
+
 ## Getting started
 
 ### Prerequisites
