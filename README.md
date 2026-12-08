@@ -113,7 +113,6 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 ## Notes and limitations
 
 - The storefront depends on the dashboard API being reachable. The fetchers do not check response status or handle errors, and there are no `loading` or `error` route files.
-- `getProducts` sends the category and size filters as `category_id` and `size_id`, while the dashboard's products endpoint reads `categoryId` and `sizeId`. With the current dashboard code, those two parameters are ignored: category pages and "Related Items" are not limited to the category, and the size filter has no effect. The color filter (`colorId`) and the featured flag (`isFeatured`) match.
 - The home page billboard ID is hard-coded (see above).
 - The cart holds each product once, with no quantity field, and checkout sends a quantity of 1 per product. The Checkout button is not disabled when the cart is empty.
 - Products can only be added to the cart from a product card. The product page and the quick-view modal show details but have no add-to-cart button.
