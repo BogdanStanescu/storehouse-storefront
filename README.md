@@ -2,6 +2,8 @@
 
 The customer-facing store of Storehouse, built with Next.js 14 (App Router) and TypeScript. It has no database of its own: it reads its catalogue from the public API of the companion admin app, [Storehouse Admin](https://github.com/BogdanStanescu/storehouse-admin), and hands checkout off to that app, which creates the order and the Stripe Checkout session.
 
+**Live demo:** [storehouse-storefront.vercel.app](https://storehouse-storefront.vercel.app). Payments use Stripe test mode: check out with the card `4242 4242 4242 4242`, any future expiry date and any CVC.
+
 ![The storefront home page for a demo store called Jelly & Beans: a billboard and a grid of featured products](docs/home.png)
 
 <details>
