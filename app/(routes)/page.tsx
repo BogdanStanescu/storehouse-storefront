@@ -5,6 +5,8 @@ import ProductList from "@/components/product-list";
 import Container from "@/components/ui/container";
 import React from "react";
 
+export const revalidate = 0;
+
 const Home = async () => {
   const products = await getProducts({ isFeatured: true });
 

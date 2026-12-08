@@ -8,6 +8,9 @@ import "./globals.css";
 
 const font = Urbanist({ subsets: ["latin"] });
 
+// The navbar reads the categories from the admin API on every request.
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "Storehouse Storefront",
   description:
