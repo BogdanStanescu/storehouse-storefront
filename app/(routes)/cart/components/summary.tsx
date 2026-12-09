@@ -26,13 +26,13 @@ const Summary = () => {
 
   const totalPrice = items.reduce(
     (total, item) => total + Number(item.price),
-    0
+    0,
   );
 
   const onCheckout = async () => {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_API_URL}/checkout`,
-      { productIds: items.map((item) => item.id) }
+      { productIds: items.map((item) => item.id) },
     );
 
     window.location.assign(response.data.url);

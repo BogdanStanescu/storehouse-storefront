@@ -40,11 +40,14 @@ describe("Summary", () => {
     render(<Summary />);
     await user.click(screen.getByRole("button", { name: "Checkout" }));
 
-    expect(post).toHaveBeenCalledWith("https://admin.test/api/store-1/checkout", {
-      productIds: ["gown", "shirt"],
-    });
+    expect(post).toHaveBeenCalledWith(
+      "https://admin.test/api/store-1/checkout",
+      {
+        productIds: ["gown", "shirt"],
+      },
+    );
     await waitFor(() =>
-      expect(assign).toHaveBeenCalledWith("https://checkout.stripe.test/s")
+      expect(assign).toHaveBeenCalledWith("https://checkout.stripe.test/s"),
     );
   });
 
@@ -63,7 +66,7 @@ describe("Summary", () => {
     render(<Summary />);
 
     await waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith("Something went wrong.")
+      expect(toast.error).toHaveBeenCalledWith("Something went wrong."),
     );
     expect(useCart.getState().items).toEqual([gown, shirt]);
   });

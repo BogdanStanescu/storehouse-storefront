@@ -32,7 +32,7 @@ const Filter = ({ valueKey, name, data }: IFilterProps) => {
 
     const url = qs.stringifyUrl(
       { url: window.location.href, query },
-      { skipNull: true }
+      { skipNull: true },
     );
 
     router.push(url);
@@ -49,7 +49,7 @@ const Filter = ({ valueKey, name, data }: IFilterProps) => {
             <Button
               className={cn(
                 "rounded-md text-small text-gray-800 p-2 bg-white border border-gray-300",
-                selectedValue === filter.id && "bg-black text-white"
+                selectedValue === filter.id && "bg-black text-white",
               )}
               onClick={() => handleClick(filter.id)}
             >

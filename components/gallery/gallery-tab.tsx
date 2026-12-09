@@ -24,7 +24,7 @@ const GalleryTab = ({ image }: IGalleryTabProps) => {
           <span
             className={cn(
               "absolute inset-0 rounded-md ring-2 ring-offset-2",
-              selected ? "ring-black" : "ring-transparent"
+              selected ? "ring-black" : "ring-transparent",
             )}
           />
         </div>

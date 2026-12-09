@@ -3,7 +3,11 @@ import type { IProduct } from "@/types";
 const dresses = {
   id: "dresses",
   name: "Dresses",
-  billboard: { id: "billboard-1", label: "Soft layers", image_url: "https://res.cloudinary.test/b.jpg" },
+  billboard: {
+    id: "billboard-1",
+    label: "Soft layers",
+    image_url: "https://res.cloudinary.test/b.jpg",
+  },
 };
 
 export const product = (id: string, name: string, price: string): IProduct => ({

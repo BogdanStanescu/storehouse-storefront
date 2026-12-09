@@ -60,17 +60,17 @@ The home, category and product pages, the navbar and the fetchers in `actions/` 
 
 ### Stack
 
-| Area | Library |
-| --- | --- |
-| Framework | Next.js 14 (App Router), React 18, TypeScript |
-| Styling | Tailwind CSS, `clsx` + `tailwind-merge`, Urbanist font via `next/font` |
-| UI primitives | Headless UI (`Dialog`, `Tab`, `Transition`) |
-| Icons | lucide-react |
-| Client state | Zustand with `persist` middleware |
-| HTTP | `fetch` on the server, axios for checkout |
-| Query strings | query-string |
-| Notifications | react-toastify |
-| Images | `next/image`, remote images allowed from `res.cloudinary.com` |
+| Area          | Library                                                                |
+| ------------- | ---------------------------------------------------------------------- |
+| Framework     | Next.js 14 (App Router), React 18, TypeScript                          |
+| Styling       | Tailwind CSS, `clsx` + `tailwind-merge`, Urbanist font via `next/font` |
+| UI primitives | Headless UI (`Dialog`, `Tab`, `Transition`)                            |
+| Icons         | lucide-react                                                           |
+| Client state  | Zustand with `persist` middleware                                      |
+| HTTP          | `fetch` on the server, axios for checkout                              |
+| Query strings | query-string                                                           |
+| Notifications | react-toastify                                                         |
+| Images        | `next/image`, remote images allowed from `res.cloudinary.com`          |
 
 ### Project structure
 
@@ -110,11 +110,11 @@ types.ts                        Billboard, category, product, image, size, color
 
 Create a `.env` file in the project root (it is git-ignored):
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Yes | The store's API base URL in the admin, without a trailing slash: `http://localhost:3000/api/<storeId>`. The admin's Settings page shows it. |
-| `NEXT_PUBLIC_BILLBOARD_ID` | Yes | ID of the billboard on the home page. Copy it from the admin's Billboards page. |
-| `NEXT_PUBLIC_STORE_NAME` | No | Name shown in the navbar. Defaults to `Storehouse`. |
+| Variable                   | Required | Description                                                                                                                                 |
+| -------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`      | Yes      | The store's API base URL in the admin, without a trailing slash: `http://localhost:3000/api/<storeId>`. The admin's Settings page shows it. |
+| `NEXT_PUBLIC_BILLBOARD_ID` | Yes      | ID of the billboard on the home page. Copy it from the admin's Billboards page.                                                             |
+| `NEXT_PUBLIC_STORE_NAME`   | No       | Name shown in the navbar. Defaults to `Storehouse`.                                                                                         |
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3000/api/<storeId>
@@ -141,11 +141,11 @@ npm test
 
 12 tests in 3 files in [`tests/`](tests), run by Vitest in jsdom with Testing Library. They need no running admin because `fetch`, axios, `next/navigation` and the toasts are mocked, and [`vitest.config.mts`](vitest.config.mts) sets a placeholder `NEXT_PUBLIC_API_URL`.
 
-| Suite | What it checks |
-| --- | --- |
-| [`tests/use-cart.test.ts`](tests/use-cart.test.ts) | Adding a product, refusing the same product twice, removing one, emptying the cart, and keeping it in `localStorage` |
+| Suite                                              | What it checks                                                                                                                                                                   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`tests/use-cart.test.ts`](tests/use-cart.test.ts) | Adding a product, refusing the same product twice, removing one, emptying the cart, and keeping it in `localStorage`                                                             |
 | [`tests/summary.test.tsx`](tests/summary.test.tsx) | The order total, Checkout posting the product IDs to the admin and opening Stripe Checkout, a successful payment emptying the cart, and a cancelled one keeping it with an error |
-| [`tests/actions.test.ts`](tests/actions.test.ts) | The admin API URLs for products, one product, billboards and categories, and the product filters in the query string |
+| [`tests/actions.test.ts`](tests/actions.test.ts)   | The admin API URLs for products, one product, billboards and categories, and the product filters in the query string                                                             |
 
 **CI.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push to `main` and on pull requests: `npm ci`, `npm run lint`, `npm run typecheck` and `npm test` on Node 22. It uses no secrets.
 

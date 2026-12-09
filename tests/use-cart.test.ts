@@ -17,7 +17,9 @@ describe("useCart", () => {
     useCart.getState().addItem(gown);
 
     expect(useCart.getState().items).toEqual([gown]);
-    expect(toast.success).toHaveBeenCalledWith("Item added to cart successfully!");
+    expect(toast.success).toHaveBeenCalledWith(
+      "Item added to cart successfully!",
+    );
   });
 
   it("refuses the same product twice, since every product is sold once", () => {
@@ -35,7 +37,7 @@ describe("useCart", () => {
 
     expect(useCart.getState().items).toEqual([shirt]);
     expect(toast.success).toHaveBeenLastCalledWith(
-      "Item removed from cart successfully!"
+      "Item removed from cart successfully!",
     );
   });
 

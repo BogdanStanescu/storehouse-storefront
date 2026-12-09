@@ -17,7 +17,7 @@ export const useCart = create(
       addItem: (product: IProduct) => {
         const currentItems = get().items;
         const existingItems = currentItems.find(
-          (item) => item.id === product.id
+          (item) => item.id === product.id,
         );
 
         if (existingItems) {
@@ -35,6 +35,6 @@ export const useCart = create(
 
       removeAll: () => set({ items: [] }),
     }),
-    { name: "cart-storage", storage: createJSONStorage(() => localStorage) }
-  )
+    { name: "cart-storage", storage: createJSONStorage(() => localStorage) },
+  ),
 );
