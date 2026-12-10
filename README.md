@@ -10,7 +10,7 @@ The shop window of Storehouse: browse, filter, fill a cart and pay through Strip
 
 [Live storefront](https://storehouse-storefront.vercel.app) · [Live admin](https://storehouse-admin-gules.vercel.app) · [Key decisions](#key-decisions) · [Getting started](#getting-started)
 
-Case study: [bogdanstanescu.com/projects/storehouse](https://bogdanstanescu.com/projects/storehouse) · Built by [Bogdan Stanescu](https://bogdanstanescu.com)
+Case study: [bogdanstanescu.com/projects/storehouse](https://bogdanstanescu.com/projects/storehouse) · Crafted with ❤️ by [Bogdan Stanescu](https://bogdanstanescu.com)
 
 </div>
 
