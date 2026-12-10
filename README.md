@@ -10,6 +10,8 @@ The shop window of Storehouse: browse, filter, fill a cart and pay through Strip
 
 [Live storefront](https://storehouse-storefront.vercel.app) · [Live admin](https://storehouse-admin-gules.vercel.app) · [Key decisions](#key-decisions) · [Getting started](#getting-started)
 
+Case study: [bogdanstanescu.com/projects/storehouse](https://bogdanstanescu.com/projects/storehouse) · Built by [Bogdan Stanescu](https://bogdanstanescu.com)
+
 </div>
 
 Storehouse Storefront is the customer-facing store of Storehouse, a Next.js e-commerce platform. Shoppers browse a store's categories, filter by size and color, fill a cart and pay through Stripe Checkout. It has no database of its own and reads the catalogue from the public API of the companion [Storehouse Admin](https://github.com/BogdanStanescu/storehouse-admin), which also creates the order and the Stripe Checkout session.
